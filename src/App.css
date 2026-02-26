@@ -1,0 +1,541 @@
+/* ==============================
+   GLOBAL
+============================== */
+
+/* ==============================
+   GLOBAL
+============================== */
+body {
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: #dda15e; /* your requested page color */
+}
+
+/* ==============================
+   CONTAINER (CARD STYLE)
+============================== */
+.container {
+  width: 80%;
+  margin: 70px auto;
+  background: rgba(243, 225, 165, 0.938); /* keep container white for contrast */
+  padding: 35px;
+  border-radius: 20px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15); /* slightly darker shadow for contrast */
+  text-align: left;
+}
+
+.container h1 {
+  margin-bottom: 20px;
+  text-align: center;
+  font-family: Tahoma, Verdana, sans-serif;
+  font-size: 30px;
+  font-weight: 700;
+  color: #000000;
+}
+
+/* ==============================
+   TABLE DESIGN
+============================== */
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table thead {
+  color: #f9fafc;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.table th {
+  padding: 16px;
+  font-family: serif;
+  color: #050505;
+  font-family: Tahoma, Verdana, sans-serif;
+  font-weight: 700;
+  text-align: left;
+}
+
+.table td {
+  padding: 16px;
+  font-size: 14px;
+  font-weight: 800;
+  font-family: Tahoma, Verdana, sans-serif;
+  border-top: 2px solid #f1f1f1;
+  color: #676b42;
+}
+
+/* Row Hover */
+.table tbody tr {
+  transition: 0.2s ease;
+}
+
+.table tbody tr:hover {
+  background-color: #f7f7e2;
+}
+
+/* ==============================
+   STATUS BADGE (for Etat)
+============================== */
+
+.status {
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-block;
+}
+
+/* Example status colors */
+.status.neuf {
+  background-color: #dcfce7;
+  color: #16a34a;
+}
+
+.status.used {
+  background-color: #fee2e2;
+  color: #dc2626;
+}
+
+/* ==============================
+   BUTTONS
+============================== */
+
+button {
+  padding: 7px 14px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 800;
+  transition: 0.2s ease;
+}
+
+/* Edit Button */
+button:first-child {
+  background-color: #676b42;
+  font-weight: 800;
+  color: rgb(241, 245, 243);
+}
+
+button:first-child:hover {
+  background-color: #2b2e20;
+}
+
+/* Delete Button */
+button:last-child {
+  background-color: #bcc2a7;
+  font-weight: 900;
+  color: #f3f5f8;
+}
+
+button:last-child:hover {
+  background-color: #323823;
+}
+
+/* ==============================
+   MODAL (GLASS STYLE)
+============================== */
+
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  backdrop-filter: blur(6px);
+  background: rgba(0, 0, 0, 0.25);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background: #918546;
+  padding: 30px;
+  border-radius: 20px;
+  width: 400px;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.15);
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  animation: popUp 0.25s ease;
+}
+
+@keyframes popUp {
+  from {
+    transform: scale(0.95);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* ==============================
+   INPUT FIELDS
+============================== */
+
+.modal-content input {
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid #63684f;
+  outline: none;
+  font-size: 14px;
+  font-weight: 600;
+  transition: 0.2s ease;
+}
+
+.modal-content input:focus {
+  border-color: #f0f0f5;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+}
+
+/* ==============================
+   MODAL BUTTONS
+============================== */
+
+.modal-content button {
+  margin-top: 10px;
+}
+.add-btn {
+  background-color: #676b42; /* bootstrap-like blue */
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: 800;
+  margin-bottom: 15px; /* space between button and table */
+  transition: background-color 0.3s;
+}
+
+.add-btn:hover {
+  background-color: #333b1e; /* darker blue on hover */
+}
+
+.save-btn {
+  background-color: #14351c; /* green color */
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-right: 10px; /* space before Cancel button */
+  transition: background-color 0.3s;
+}
+
+.save-btn:hover {
+  background-color: #021d08; /* darker green on hover */
+}
+.sup-btn{
+  background-color: #971c1c; /* green color */
+  color: white;
+  width: 90px;
+  padding: 10px 20px;
+  justify-content: center;
+  align-items: center;
+  display: flex;
+  border: none;
+  border-radius: 5px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-right: 10px; /* space before Cancel button */
+  transition: background-color 0.3s;
+}
+.sup-btn:hover{
+background-color:  #7a1515; /* darker green on hover */
+}
+.modal-content button:nth-child(2) {
+  background-color: #dc3545; /* red for cancel */
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.modal-content button:nth-child(2):hover {
+  background-color: #c82333;
+}
+.cancel-btn {
+  background-color: #252e1a;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.cancel-btn:hover {
+  background-color: #c82333;
+}
+
+/* Toast confirmation */
+.toast-confirm {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background-color: #0f2e17;
+  color: white;
+  padding: 10px 20px;
+  font-family: Georgia, 'Times New Roman', Times, serif;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  z-index: 1000;
+  animation: slideIn 0.3s ease-out;
+}
+
+.toast-confirm p {
+  margin: 0 0 10px 0;
+  font-weight: bold;
+}
+
+.toast-actions button {
+  margin-right: 10px;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.toast-actions .save-btn {
+  background-color: #ffffff;
+  color: #28a745;
+}
+
+.toast-actions .save-btn:hover {
+  background-color: #e6ffe6;
+}
+
+.toast-actions .cancel-btn {
+  background-color: #ffffff;
+  color: #dc3545;
+}
+
+.toast-actions .cancel-btn:hover {
+  background-color: #ffe6e6;
+}
+
+/* Slide-in animation for toast */
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+.collab-dropdown-container {
+  position: relative;
+  margin-bottom: 10px;
+}
+
+/* The input that shows selected collaborators */
+.collab-input {
+  border: 1px solid #82914e;
+  padding: 8px;
+  cursor: pointer;
+  border-radius: 5px;
+  background-color: #82914e;
+}
+
+/* Dropdown panel */
+.collab-dropdown {
+  position: absolute;
+  top: 40px;
+  left: 0;
+  width: 100%;
+  max-height: 150px;
+  overflow-y: auto;
+  border: 1px solid #82914e;
+  background-color: #82914e;
+  z-index: 100;
+  border-radius: 5px;
+  padding: 5px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* Each checkbox option */
+.collab-option {
+  display: flex;
+  align-items: center;
+  margin-bottom: 5px;
+  font-weight: 800;
+}
+
+.collab-option input {
+  margin-right: 8px;
+  font-weight: 800;
+}
+
+/* Add new collaborator input inside dropdown */
+.add-new-collab {
+  display: flex;
+  margin-top: 5px;
+  font-weight: 800;
+}
+
+.add-new-collab input {
+  flex: 1;
+  padding: 4px;
+  border: 1px solid #fdfafa;
+  border-radius: 4px;
+  font-weight: 800;
+}
+
+.add-new-collab button {
+  margin-left: 5px;
+  padding: 4px 8px;
+  background-color: #f7f8f8;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.add-new-collab button:hover {
+  background-color: #f8fafc;
+}
+.confirm-popup {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background-color: #28a745;
+  color: white;
+  padding: 15px 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  z-index: 1000;
+  animation: slideIn 0.3s ease;
+  width: 280px;
+}
+
+.confirm-popup p {
+  margin: 0 0 10px 0;
+  font-size: 14px;
+}
+
+.confirm-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.yes-btn {
+  background-color: white;
+  color: #28a745;
+  border: none;
+  padding: 5px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.no-btn {
+  background-color: #dc3545;
+  color: white;
+  border: none;
+  padding: 5px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* ================= CUSTOM SELECT ================= */
+
+.custom-select {
+  position: relative;
+  margin-bottom: 15px;
+  cursor: pointer;
+}
+
+.select-box {
+  width: 100%;
+  padding: 10px;
+  height: 40px;
+  font-weight: 700;
+  box-sizing: border-box;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  background-color: #a2af72;
+  font-size: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.select-box:after {
+  content: "▼";
+  font-size: 12px;
+  margin-left: 10px;
+  color: #0c0c0c;
+}
+
+.dropdown-panel {
+  position: absolute;
+  top: 105%;
+  left: 0;
+  width: 100%;
+  background: rgb(252, 251, 251);
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  max-height: 180px;
+  overflow-y: auto;
+  z-index: 999;
+  box-shadow: 0 4px 12px rgba(117, 126, 38, 0.1);
+}
+
+.dropdown-item {
+  padding: 8px 10px;
+  font-size: 14px;
+}
+
+.dropdown-item:hover {
+  background-color: #f1f1f1;
+}
+
+.dropdown-item input {
+  margin-right: 8px;
+}
+
+/* Etat circle */
+.etat-circle {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  margin-right: 8px;
+  vertical-align: middle;
+}
+.error-txt{
+  color: #250606;
+  font-weight: 800;
+  font-size: 12px;
+  margin: 2px 0 0 0;
+  display: block;
+  line-height: 1;
+}
+
+
